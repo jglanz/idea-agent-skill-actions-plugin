@@ -1,0 +1,27 @@
+<idea-plugin>
+    <id>org.threeform.idea.plugins.skillActions</id>
+    <name>Agent Skill Actions</name>
+    <vendor url="https://github.com/jglanz">Jonathan Glanz</vendor>
+    <description><![CDATA[
+        Run local agent skills from the Project view, editor, keyboard shortcuts and Quick Lists.
+        Review contextual arguments and choose an existing Air session or start a new conversation.
+        Personal skill directories and AI-assisted form generation are optional.
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.air</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="org.threeform.idea.plugins.skills.catalog.CatalogStartup"/>
+        <applicationConfigurable id="threeform.skillActions.settings" parentId="tools"
+                                 displayName="Agent Skill Actions"
+                                 instance="org.threeform.idea.plugins.skills.catalog.SkillConfigurable"/>
+        <air.aiFeature implementation="org.threeform.idea.plugins.skills.air.SkillAiFeature"/>
+    </extensions>
+    <actions>
+        <group id="Threeform.SkillActions" class="org.threeform.idea.plugins.skills.actions.SkillGroup"
+               text="Agent Skills" popup="true">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </group>
+    </actions>
+</idea-plugin>
